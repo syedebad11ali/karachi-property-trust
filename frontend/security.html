@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Karachi Property Trust</title>
+<meta name="description" content="How Karachi Property Trust protects accounts and data, and what has not been verified.">
+<script src="/js/theme-init.js"></script>
+<link rel="stylesheet" href="/css/privacy.css">
+<link rel="stylesheet" href="/css/info.css">
+<link rel="stylesheet" href="/css/footer.css">
+<link rel="stylesheet" href="/css/consent.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" class="priv info">
+  <div class="info-top">
+    <a class="info-brand" href="/"><img src="/assets/logo-icon-trim.png" alt="" width="34" height="34"><span>Karachi Property Trust</span></a>
+    <nav class="info-nav" aria-label="Site"><a href="/">Home</a><a href="/about-app">About the App</a><a href="/about-us">About Us</a><a href="/help">Help</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></nav>
+  </div>
+
+  <h1>Security</h1>
+  <p class="lead">What protects your account and data, as implemented in this release, and what has not been verified.</p>
+  <div class="notice review" role="note"><strong>Draft for owner and legal review</strong>This page describes how the application works today. It has not been reviewed by a lawyer and must be reviewed by the project owner before public release.</div>
+  <section aria-labelledby="h-acc"><h2 id="h-acc">Accounts and sign-in</h2>
+    <ul>
+      <li>Passwords are stored only as salted scrypt hashes. A password policy is enforced when you set one.</li>
+      <li>Sign-in attempts are rate-limited.</li>
+      <li>Sessions are kept on the server. Your browser holds only a random value in a <code>__Host-</code> cookie; the server stores a hash of it. Sessions end after a period of inactivity and after a maximum length.</li>
+      <li>Account roles (guest, user, administrator) are enforced on the server for every sensitive action, not only by hiding buttons.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="h-req"><h2 id="h-req">Requests and pages</h2>
+    <ul>
+      <li>Changes made through the API are protected against cross-site request forgery (an origin check plus a token).</li>
+      <li>Pages are served with a strict Content-Security-Policy, frame blocking, content-type sniffing protection, a referrer policy and HTTP Strict Transport Security.</li>
+      <li>The owner-name check is limited per account, per network address and per account and property, so one person cannot guess an owner&rsquo;s name by trial and error. If the shared limiter store is unavailable, attempts are refused rather than allowed without limit.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="h-doc"><h2 id="h-doc">Documents</h2>
+    <p>The document check reads your photo or PDF in your browser and does not upload it. Results are kept in this browser only while you are signed in and are deleted when you log out.</p>
+  </section>
+  <section aria-labelledby="h-msg"><h2 id="h-msg">Messages and administration</h2>
+    <ul>
+      <li>Messages are private to the people in a conversation. Asking for a conversation that is not yours gives the same answer as one that does not exist.</li>
+      <li>Administrators can suspend or ban accounts, review reports, and see an audit log of privileged actions. Optional two-factor authentication for administrators exists; whether it is switched on is a deployment setting.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="h-not"><h2 id="h-not">What has not been verified</h2>
+    <ul>
+      <li>The PostgreSQL adapter has not been run against a real database.</li>
+      <li>Administrator two-factor authentication has not been tested with a real authenticator app.</li>
+      <li>No independent security audit or penetration test has been carried out, and encryption at rest is not claimed.</li>
+    </ul>
+    <p>To report a vulnerability, write privately to the contact on the <a href="/contact">Contact</a> page. Do not post it publicly.</p>
+  </section>
+</main>
+<footer id="site-footer"><noscript><p class="foot">&copy; Karachi Property Trust. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a> · <a href="/contact">Contact</a></p></noscript></footer>
+<script type="module" src="/js/info-page.js"></script>
+<script type="module" src="/js/consent-banner.js"></script>
+</body>
+</html>

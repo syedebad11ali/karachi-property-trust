@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us · Karachi Property Trust</title>
+<meta name="description" content="About Karachi Property Trust and the people behind it.">
+<script src="/js/theme-init.js"></script>
+<link rel="stylesheet" href="/css/privacy.css">
+<link rel="stylesheet" href="/css/info.css">
+<link rel="stylesheet" href="/css/footer.css">
+<link rel="stylesheet" href="/css/consent.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" class="priv info">
+  <div class="info-top">
+    <a class="info-brand" href="/"><img src="/assets/logo-icon-trim.png" alt="" width="34" height="34"><span>Karachi Property Trust</span></a>
+    <nav class="info-nav" aria-label="Site"><a href="/">Home</a><a href="/about-app">About the App</a><a href="/about-us">About Us</a><a href="/help">Help</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></nav>
+  </div>
+
+  <h1>About Us</h1>
+  <p class="lead">Karachi Property Trust (KPT) is a property platform for browsing listings, checking documents against available records, and getting guidance from an assistant.</p>
+  <div class="notice" role="note"><strong>Demonstration site</strong>Karachi Property Trust is a demonstration platform. Its property records and owner details are fictional.</div>
+  <section aria-labelledby="h-what"><h2 id="h-what">What KPT is</h2>
+    <p>KPT brings property browsing and cautious document checking into one place. A visitor can search listings, open a property&rsquo;s details, check a document in their browser against the records held by the application, and ask the assistant about properties and price estimates.</p>
+    <p>KPT does not claim to remove property fraud. It reports what its checks found, says when it cannot tell, and always states its limits.</p>
+    <div class="notice review" role="note"><strong>For the project owner</strong>The description of KPT&rsquo;s purpose on this page is drafted from the features that exist in the application. Please review and, if you wish, replace it with your own wording.</div>
+  </section>
+  <section aria-labelledby="h-dev"><h2 id="h-dev">The developer</h2>
+    <div class="card" data-site-row>
+      <ul class="contact-list" aria-label="Developer details">
+        <li data-site-row><span class="k">Name</span><span data-site-field="developer_name"></span></li>
+        <li data-site-row><span class="k">Role</span><span data-site-field="developer_role"></span></li>
+        <li data-site-row><span class="k">About</span><span data-site-field="developer_bio"></span></li>
+        <li data-site-row><span class="k">Email</span><a data-site-link="developer_email" href="#"></a></li>
+        <li data-site-row><span class="k">Profile</span><a data-site-link="developer_profile_url" href="#"></a></li>
+        <li data-site-row><span class="k">GitHub</span><a data-site-link="github_url" href="#"></a></li>
+      </ul>
+      <p data-when-unconfigured class="hint">The developer profile has not been published yet. Only details approved by the project owner appear here.</p>
+    </div>
+  </section>
+  <section aria-labelledby="h-creators"><h2 id="h-creators">Creators</h2>
+    <p>KPT credits these creators in the header of the app. Their roles and biographies have not been provided yet.</p>
+    <ul class="contact-list" aria-label="Creators credited in the app" data-creators>
+      <li><span class="k">Syed Ebad Ali</span><a href="https://github.com/syedebad11ali" target="_blank" rel="noopener noreferrer">github.com/syedebad11ali</a></li>
+      <li><span class="k">M Ali Abeer</span><a href="https://github.com/ctrl-shift-ali" target="_blank" rel="noopener noreferrer">github.com/ctrl-shift-ali</a></li>
+    </ul>
+  </section>
+  <section id="project" aria-labelledby="h-project"><h2 id="h-project">Project, mission and technology</h2>
+    <p>The goals of the project are clear property information, honest verification results and careful handling of personal data. The main parts, as built:</p>
+    <ul>
+      <li><strong>Interface:</strong> HTML, CSS and JavaScript modules, with no build step.</li>
+      <li><strong>Server:</strong> Python and Flask, with a versioned JSON API.</li>
+      <li><strong>Data:</strong> SQLite for local use and a PostgreSQL adapter for production (the PostgreSQL adapter has not been run against a real database yet).</li>
+      <li><strong>Document reading:</strong> Tesseract.js (OCR) and PDF.js, running in the visitor&rsquo;s browser.</li>
+      <li><strong>Price estimates:</strong> a scikit-learn gradient-boosting model, offered through the assistant.</li>
+      <li><strong>Assistant:</strong> Google Gemini models, called from the server.</li>
+    </ul>
+    <p>Responsible verification means saying <em>Verified</em> only when the available checks agree, <em>Not verified</em> only when something clearly contradicts, and <em>Unable to verify</em> when the evidence is not enough. See <a href="/about-app">About the App</a> and <a href="/faq">FAQ</a>.</p>
+  </section>
+  <section aria-labelledby="h-contact"><h2 id="h-contact">Contact</h2>
+    <ul class="contact-list" data-contact-list hidden></ul>
+    <p data-when-unconfigured>Contact details have not been published yet. See <a href="/contact">Contact</a>.</p>
+  </section>
+</main>
+<footer id="site-footer"><noscript><p class="foot">&copy; Karachi Property Trust. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a> · <a href="/contact">Contact</a></p></noscript></footer>
+<script type="module" src="/js/info-page.js"></script>
+<script type="module" src="/js/consent-banner.js"></script>
+</body>
+</html>

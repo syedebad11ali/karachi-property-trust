@@ -1,0 +1,33 @@
+/* info.css — About, Security, Cookies, Terms, Help, FAQ, Contact pages (loaded after privacy.css, which supplies the colour variables). */
+.info{max-width:980px}
+.info-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.info-brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);text-decoration:none}.info-brand img{width:34px;height:34px;object-fit:contain}
+.info-nav{display:flex;flex-wrap:wrap;gap:2px 16px}.info-nav a{padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:8px;z-index:10}.skip:focus{left:12px;top:8px;outline:3px solid var(--accent)}
+.info h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2}.info h2{scroll-margin-top:16px}.info section{margin-bottom:6px}
+.info a:focus-visible,.info summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.notice{border-left:4px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 14px;margin:14px 0;border:1px solid var(--line);border-left-width:4px}
+.notice.review{border-left-color:#b26a00}.notice strong{display:block;margin-bottom:2px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid2 .card{margin:0}@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);vertical-align:middle}
+.status-list{list-style:none;padding:0;margin:8px 0}.status-list li{padding:8px 0;border-bottom:1px solid var(--line)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;list-style:none}.toc a{padding:6px 0;display:inline-block}
+details.qa{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px}
+details.qa summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:inside}
+details.qa[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}details.qa p{margin:.4em 0 .9em}
+.contact-list{list-style:none;padding:0;margin:0}.contact-list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 12px}
+.contact-list .k{min-width:150px;color:var(--muted)}
+/* flowcharts */
+.flow{margin:16px 0 8px}.flow-scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.flow svg{display:block;width:100%;min-width:600px;height:auto}
+.flow figcaption{color:var(--muted);font-size:14px;margin:8px 2px}
+.fc-node{fill:var(--card);stroke:var(--accent);stroke-width:1.6}.fc-user{fill:rgba(11,111,104,.12)}.fc-system{fill:var(--card)}
+.fc-ok{stroke:#1f7a4d;fill:rgba(31,122,77,.14)}.fc-bad{stroke:#b3261e;fill:rgba(179,38,30,.12)}.fc-unsure{stroke:#b26a00;fill:rgba(178,106,0,.14)}
+.fc-decision{fill:rgba(11,111,104,.06);stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 3}
+.fc-label{fill:var(--ink);font:600 13px Poppins,system-ui,sans-serif;text-anchor:middle}.fc-sub{fill:var(--muted);font:12px Poppins,system-ui,sans-serif;text-anchor:middle}
+.fc-edge{fill:none;stroke:var(--muted);stroke-width:1.6}.fc-arrowhead{fill:var(--muted)}.fc-tag{fill:var(--muted);font:600 11.5px Poppins,system-ui,sans-serif}
+.fc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:6px 2px}.fc-legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--accent)}
+.fc-legend .l-user::before{background:rgba(11,111,104,.25)}.fc-legend .l-ok::before{border-color:#1f7a4d;background:rgba(31,122,77,.25)}.fc-legend .l-bad::before{border-color:#b3261e;background:rgba(179,38,30,.22)}.fc-legend .l-unsure::before{border-color:#b26a00;background:rgba(178,106,0,.25)}
+.steps{counter-reset:s;padding-left:0;list-style:none}.steps li{counter-increment:s;padding:6px 0 6px 38px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+:root[data-theme="dark"] .steps li::before{color:#06201d}
+@media print{.kpt-footer{border-top:1px solid #999}.skip{display:none}}

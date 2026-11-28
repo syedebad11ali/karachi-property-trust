@@ -1,8 +1,22 @@
-Chatbot/.env
-Chatbot/.env1
+# secrets — never commit
 .env
 .env.*
-.vercel/
+!.env.example
+
+# python
 .venv/
 __pycache__/
 *.py[cod]
+
+# node
+node_modules/
+
+# tooling output
+.vercel/
+tests/.results/
+
+.local/
+
+# local wheel cache used for offline installs (never commit)
+offline_wheels/
+.local/
