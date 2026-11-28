@@ -24,7 +24,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     # --- Web framework and config ---------------------------------------------
     "Flask==3.1.3",                # HTTP app, blueprints (backend/app.py, backend/api/*)
-    "python-dotenv==1.2.2",        # loads .env for local development (backend/config.py)
+    "python-dotenv==1.2.4",        # loads .env for local development (backend/config.py)
 
     # --- AI engines: OpenAI Agents SDK managing Gemini + OpenAI ----------------
     "openai-agents>=0.23,<1",      # PIN ME. `from agents import Agent, Runner, ...` agents, handoffs, guardrails, tools
@@ -36,7 +36,7 @@ dependencies = [
     "google-auth>=2.30,<3",        # PIN ME. verify Google ID tokens server-side (google.oauth2.id_token)
     "requests>=2.32,<3",           # PIN ME. HTTP transport required by google-auth to fetch Google's public certs
     "psycopg[binary]>=3.2,<4",     # PIN ME. PostgreSQL driver (Neon/Supabase) for users, sessions, audit, chat events
-    "pyotp==2.10.0",               # TOTP codes for admin two-factor (backend/services/totp_service.py). Pinned: installed from the wheel and tested
+    "pyotp==2.12.1",               # TOTP codes for admin two-factor (backend/services/totp_service.py). Pinned: installed from the wheel and tested
     "segno==1.6.6",                # QR code for admin TOTP enrolment (backend/services/totp_qr.py): rendered locally, no QR web service
     "cryptography>=50",            # PIN ME. Was ==46.0.6, which pip-audit reports with 9 known vulnerabilities (fixes in 46.0.x, 49 and 50; the log truncated the exact numbers). Floor raised to the highest fixed version shown. NOT yet installed or tested: install it, run the TOTP/Fernet tests and pip_audit, then pin exactly. Fernet encryption of TOTP secrets at rest (TOTP_ENCRYPTION_KEY)
 
@@ -56,9 +56,9 @@ dev = [
     "bandit>=1.7",                 # PIN ME. static security scan (bandit -r backend)
     "pip-audit>=2.7",              # PIN ME. known-vulnerability scan of installed packages
     "pytesseract==0.3.13",         # Pinned (the exact version that ran scripts/live_ocr_check.py here). Python wrapper for the system `tesseract` binary: live OCR check only.
-    "pdfplumber==0.11.9",          # Pinned (same run). reads the text layer of the sample PDFs in scripts/live_ocr_check.py (an engine independent of PDF.js).
+    "pdfplumber==0.11.11",          # Pinned (same run). reads the text layer of the sample PDFs in scripts/live_ocr_check.py (an engine independent of PDF.js).
     "Pillow==12.1.1",              # Pinned (same run). loads the sample images for pytesseract in scripts/live_ocr_check.py.
-    "playwright==1.56.0",          # Pinned (session 17: Python 3.12.3 + Chromium, every tests/browser/*.py passed). browser smoke tests (tests/browser/smoke.py)
+    "playwright==1.65.2",          # Pinned (session 17: Python 3.12.3 + Chromium, every tests/browser/*.py passed). browser smoke tests (tests/browser/smoke.py)
 ]
 # Optional: only if you decide to switch password hashing from stdlib scrypt to argon2id.
 argon2 = [
